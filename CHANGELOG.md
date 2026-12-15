@@ -1,0 +1,15 @@
+## 0.1.1 (2026-12-15)
+
+### 🚀 Features
+
+- **publishing:** 新增 Harness 插件公开仓发布工作流 ([aeb4d9ae00](https://github.com/sparkjokerben/gooftoken/commit/aeb4d9ae00))
+- **copilot:** 新增 GoofToken 模型提供方扩展 ([f80f59eca6](https://github.com/sparkjokerben/gooftoken/commit/f80f59eca6))
+
+### 🩹 Fixes
+
+- **packaging:** 补齐插件公开仓与 npm 发布元数据 ([1068283f25](https://github.com/sparkjokerben/gooftoken/commit/1068283f25))
+- **vscode-copilot:** 同步共享核心的 OIDC 客户端映射 ([db48cab4bb](https://github.com/sparkjokerben/gooftoken/commit/db48cab4bb))
+
+### ❤️ Thank You
+
+- sparkjokerben
