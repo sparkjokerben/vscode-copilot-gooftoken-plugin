@@ -1,0 +1,158 @@
+{
+  "name": "vscode-copilot-gooftoken-plugin",
+  "displayName": "GoofToken for GitHub Copilot",
+  "description": "Use GoofToken models, quota and web search in VS Code and GitHub Copilot Chat.",
+  "version": "0.1.0",
+  "publisher": "gooftoken",
+  "license": "Apache-2.0",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.104.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Other"
+  ],
+  "keywords": [
+    "gooftoken",
+    "copilot",
+    "copilot-chat",
+    "byok",
+    "language-model",
+    "web-search"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sparkjokerben/vscode-copilot-gooftoken-plugin.git"
+  },
+  "homepage": "https://github.com/sparkjokerben/vscode-copilot-gooftoken-plugin#readme",
+  "main": "./dist/extension.cjs",
+  "files": [
+    "dist",
+    "media",
+    "README.md",
+    "LICENSE"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguageModelChatProvider:gooftoken"
+  ],
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "gooftoken",
+        "displayName": "GoofToken"
+      }
+    ],
+    "languageModelTools": [
+      {
+        "name": "gooftoken_web_search",
+        "displayName": "GoofToken 网页搜索",
+        "userDescription": "通过 GoofToken 网关搜索网页，返回摘要与链接。",
+        "modelDescription": "Search the web through the GoofToken gateway. Use it for current information, news, documentation or facts that may be out of date. Returns result titles, URLs and snippets.",
+        "tags": [
+          "gooftoken",
+          "web",
+          "search"
+        ],
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "要搜索的关键词或问题。"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gooftoken",
+          "title": "GoofToken",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "gooftoken": [
+        {
+          "type": "webview",
+          "id": "gooftoken.panel",
+          "name": "若智词元"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "gooftoken.login",
+        "category": "GoofToken",
+        "title": "登录"
+      },
+      {
+        "command": "gooftoken.logout",
+        "category": "GoofToken",
+        "title": "退出登录"
+      },
+      {
+        "command": "gooftoken.refresh",
+        "category": "GoofToken",
+        "title": "刷新账号、额度与模型目录"
+      },
+      {
+        "command": "gooftoken.setManualKey",
+        "category": "GoofToken",
+        "title": "设置手动 API Key"
+      },
+      {
+        "command": "gooftoken.openPanel",
+        "category": "GoofToken",
+        "title": "打开面板"
+      },
+      {
+        "command": "gooftoken.openSettings",
+        "category": "GoofToken",
+        "title": "打开设置"
+      }
+    ],
+    "configuration": {
+      "title": "GoofToken",
+      "properties": {
+        "gooftoken.statusBar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "在状态栏显示 GoofToken 额度摘要。"
+        },
+        "gooftoken.searchResultLimit": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 20,
+          "description": "GoofToken 网页搜索工具返回的结果条数。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "typecheck": "tsc --noEmit --pretty false",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "vsix": "npm run build && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/vscode": "^1.104.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.14.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  },
+  "type": "module"
+}

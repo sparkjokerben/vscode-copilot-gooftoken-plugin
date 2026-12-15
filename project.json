@@ -1,0 +1,30 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "vscode-copilot-gooftoken-plugin",
+  "projectType": "library",
+  "tags": ["type:ts", "scope:plugin"],
+  "targets": {
+    "build": {
+      "command": "pnpm --filter vscode-copilot-gooftoken-plugin run build",
+      "outputs": ["{projectRoot}/dist"],
+      "inputs": ["production", "tsShared"]
+    },
+    "typecheck": {
+      "command": "pnpm --filter vscode-copilot-gooftoken-plugin run typecheck"
+    },
+    "lint": {
+      "command": "pnpm --filter vscode-copilot-gooftoken-plugin run lint"
+    },
+    "test": {
+      "command": "pnpm --filter vscode-copilot-gooftoken-plugin run test"
+    },
+    "verify": {
+      "dependsOn": ["typecheck", "test", "build"]
+    }
+  },
+  "release": {
+    "version": {
+      "versionActions": "./tools/release/version-actions.cjs"
+    }
+  }
+}
