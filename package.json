@@ -2,7 +2,7 @@
   "name": "vscode-copilot-gooftoken-plugin",
   "displayName": "GoofToken for GitHub Copilot",
   "description": "Use GoofToken models, quota and web search in VS Code and GitHub Copilot Chat.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "gooftoken",
   "license": "Apache-2.0",
   "icon": "media/icon.png",
