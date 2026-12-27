@@ -136,8 +136,10 @@ async function fetchGatewayModels(gatewayBaseUrl, apiKey, options = {}) {
     seen.add(id);
     const capabilities = isDict5(row.capabilities) ? row.capabilities : void 0;
     const modalities = isDict5(row.modalities) ? row.modalities : void 0;
+    const rawModelType = readString5(row.model_type);
     out.push({
       id,
+      modelType: MODEL_TYPES.find((modelType) => modelType === rawModelType),
       baseModel: readString5(row.base_model) ?? readString5(row.baseModel) ?? id,
       grade: readNumber2(row.grade) ?? 0,
       gradeSuffix: readString5(row.grade_suffix) ?? readString5(row.gradeSuffix) ?? "",
@@ -238,10 +240,11 @@ function modelContextWindow(model) {
 function modelMaxOutputTokens(model) {
   return model.maxOutputTokens ?? DEFAULT_MAX_OUTPUT_TOKENS;
 }
-var DEFAULT_CONTEXT_WINDOW, DEFAULT_MAX_OUTPUT_TOKENS;
+var MODEL_TYPES, DEFAULT_CONTEXT_WINDOW, DEFAULT_MAX_OUTPUT_TOKENS;
 var init_models = __esm({
   "../gooftoken-harness-core/src/models.ts"() {
     "use strict";
+    MODEL_TYPES = ["text", "image", "video", "decision", "embedding"];
     DEFAULT_CONTEXT_WINDOW = 2e5;
     DEFAULT_MAX_OUTPUT_TOKENS = 64e3;
   }
