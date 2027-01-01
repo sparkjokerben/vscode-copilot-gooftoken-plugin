@@ -1,4 +1,3 @@
-/** OpenAI Chat Completions SSE parsing and streaming state. */
 
 export interface ToolCallDelta {
   index: number
@@ -74,7 +73,6 @@ function contentText(value: unknown): string {
   return texts.join('')
 }
 
-/** Incremental SSE parser: returns the data payload of each completed event. */
 export function createSseDecoder(): SseDecoder {
   let buffer = ''
   let dataLines: string[] = []

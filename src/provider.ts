@@ -1,4 +1,3 @@
-/** VS Code language model chat provider backed by the GoofToken gateway. */
 import * as vscode from 'vscode'
 
 import {

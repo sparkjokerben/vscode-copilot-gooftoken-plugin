@@ -1,4 +1,3 @@
-/** Data shapes exchanged between the extension and the sidebar webview. */
 import type {
   AccountRecord,
   GatewayModel,

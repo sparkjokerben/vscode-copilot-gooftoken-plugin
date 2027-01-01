@@ -19,7 +19,6 @@ describe('CJK-aware token estimate', () => {
   })
 
   it('handles mixed CJK and ASCII text', () => {
-    // 2 CJK + 6 ASCII chars (space + hello) → ceil(2 + 1.5) = 4
     expect(estimateTextTokens('你好 hello')).toBe(4)
   })
 
@@ -30,7 +29,6 @@ describe('CJK-aware token estimate', () => {
       role: 2,
       content: [{ callId: 'c1', name: 'gooftoken_web_search', input: { query: '你好' } }],
     })
-    // 4 + estimate of name + JSON input, at least the name length
     expect(toolCall).toBeGreaterThan(4)
     const toolResult = estimateMessageTokens({
       role: 1,

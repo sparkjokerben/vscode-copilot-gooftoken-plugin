@@ -1,4 +1,3 @@
-/** CJK-aware token estimate for provideTokenCount without extra network calls. */
 
 export interface TokenMessageLike {
   role?: number | string

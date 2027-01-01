@@ -1,4 +1,3 @@
-/** GoofToken catalog → VS Code language model metadata and selection helpers. */
 import type { LanguageModelChatInformation } from 'vscode'
 
 import {

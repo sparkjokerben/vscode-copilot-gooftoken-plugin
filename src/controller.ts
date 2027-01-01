@@ -1,4 +1,3 @@
-/** Account, login, quota, model-catalog and selection state shared by UI and tools. */
 import * as vscode from 'vscode'
 
 import {

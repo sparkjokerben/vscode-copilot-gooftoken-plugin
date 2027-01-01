@@ -1,4 +1,3 @@
-/** VS Code SecretStorage / globalState adapter for the core StateStore contract. */
 import type { GatewayUsage, StateStore, StoredState } from '../../gooftoken-harness-core/src/index.js'
 
 export interface SecretStorageLike {
@@ -135,7 +134,6 @@ async function writeMemento(memento: MementoLike, key: string, value: unknown): 
   await memento.update(key, value === undefined ? undefined : value)
 }
 
-/** Store grant/key in SecretStorage and profile/selection in globalState. */
 export function createStateStore(secrets: SecretStorageLike, memento: MementoLike): StateStore {
   let queue: Promise<void> = Promise.resolve()
   const enqueue = <T>(task: () => Promise<T>): Promise<T> => {

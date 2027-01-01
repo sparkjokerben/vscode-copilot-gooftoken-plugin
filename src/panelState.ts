@@ -1,4 +1,3 @@
-/** Pure panel-state builder shared by the controller and tests. */
 import { compactStatusLine, formatAccount, formatUsage } from '../../gooftoken-harness-core/src/index.js'
 
 import { buildCatalogOptions } from './models.js'

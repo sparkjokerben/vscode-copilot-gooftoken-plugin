@@ -1,4 +1,3 @@
-/** Extension entry: wires the LM provider, sidebar panel, status bar, commands and search tool. */
 import * as vscode from 'vscode'
 
 import { GoofTokenService, type Logger } from '../../gooftoken-harness-core/src/index.js'

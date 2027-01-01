@@ -1,4 +1,3 @@
-/** Sidebar webview HTML with a strict nonce CSP; no secrets are baked into the page. */
 
 function escapeAttribute(value: string): string {
   return value

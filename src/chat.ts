@@ -1,4 +1,3 @@
-/** Convert VS Code chat messages and tools to OpenAI Chat Completions. */
 
 export interface OpenAITextPart {
   type: 'text'

@@ -1,4 +1,3 @@
-/** GoofToken web search tool usable by any Copilot Chat model. */
 import * as vscode from 'vscode'
 
 import {

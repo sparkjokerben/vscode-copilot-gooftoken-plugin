@@ -1,4 +1,3 @@
-/** Sidebar webview provider: renders HTML and bridges messages to the controller. */
 import { randomBytes } from 'node:crypto'
 import * as vscode from 'vscode'
 
