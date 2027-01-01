@@ -174,7 +174,7 @@ details summary { cursor: pointer; font-size: 12px; font-weight: 600; }
         <input id="manual-key-input" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false" />
       </label>
       <label class="field">网关地址
-        <input id="manual-gateway-input" type="text" placeholder="https://code.gooftoken.cloud" spellcheck="false" />
+        <input id="manual-gateway-input" type="text" placeholder="https://code.gooftoken.com" spellcheck="false" />
       </label>
       <div class="row">
         <button id="save-key-btn" class="primary" type="button">保存 Key</button>

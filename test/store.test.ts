@@ -46,7 +46,7 @@ function fullState(): StoredState {
   return {
     version: 1,
     grant: {
-      issuer: 'https://www.gooftoken.cloud',
+      issuer: 'https://www.gooftoken.com',
       clientId: 'dsh-gooftoken-plugin',
       accessToken: 'access-token',
       refreshToken: 'refresh-token',
@@ -55,7 +55,7 @@ function fullState(): StoredState {
     pendingLogin: {
       deviceCode: 'device-code',
       userCode: 'ABCD-EFGH',
-      authorizationUrl: 'https://www.gooftoken.cloud/oidc/device',
+      authorizationUrl: 'https://www.gooftoken.com/oidc/device',
       expiresAt: 1_800_000_000_000,
       intervalMs: 5_000,
       startedAt: 1_700_000_000_000,
@@ -65,7 +65,7 @@ function fullState(): StoredState {
       value: 'sk-secret-key',
       keyId: 7,
       keyName: 'dsh-gooftoken-plugin',
-      gatewayBaseUrl: 'https://code.gooftoken.cloud',
+      gatewayBaseUrl: 'https://code.gooftoken.com',
       configuredAt: 1_700_000_000_000,
     },
     account: {
@@ -74,7 +74,7 @@ function fullState(): StoredState {
       name: 'Goof User',
       tierName: 'Pro',
       keySource: 'auto',
-      gatewayBaseUrl: 'https://code.gooftoken.cloud',
+      gatewayBaseUrl: 'https://code.gooftoken.com',
     },
     selection: {
       ids: ['deepseek-v4.1-pro-standard'],

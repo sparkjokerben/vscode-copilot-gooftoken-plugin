@@ -17,7 +17,7 @@ VS Code + GitHub Copilot Chat 的 GoofToken 扩展：在侧栏查看账号与额
 
 - VS Code `1.104.0` 或更高版本（需要 stable 的 `vscode.lm.registerLanguageModelChatProvider` API）
 - 安装 GitHub Copilot Chat 扩展
-- 可访问 `https://www.gooftoken.cloud`（OIDC 登录/账号）与 `https://code.gooftoken.cloud`（模型、额度、搜索网关）
+- 可访问 `https://www.gooftoken.com`（OIDC 登录/账号）与 `https://code.gooftoken.com`（模型、额度、搜索网关）
 
 ## 安装 VSIX
 
@@ -63,8 +63,8 @@ code --install-extension vscode-copilot-gooftoken-plugin-0.1.0.vsix
 
 ## BYOK、网络与远端说明
 
-- **BYOK**：扩展使用你 GoofToken 账号自动签发的专用 API Key，或你手动填写的 GoofToken 网关 Key，以 `Authorization: Bearer <key>` 调用 `https://code.gooftoken.cloud/v1/chat/completions`、`/v1/models`、`/v1/usage` 与搜索接口（搜索内部使用网关的 `gt-search` 模型）。
-- **登录**：默认 OIDC `client_id` 为 `vscode-copilot-gooftoken-plugin`（provision 使用同名 AI API Key），可用 `GOOFTOKEN_CLIENT_ID` 覆盖；OIDC 设备授权与账号信息请求发往 `https://www.gooftoken.cloud`。登录 grant、待确认设备码、API Key 存入 VS Code `SecretStorage`，账号资料、模型选择与额度缓存存入扩展 `globalState`。Key 不会写入设置文件或日志（日志会脱敏 `sk-` 与 Bearer 文本）。
+- **BYOK**：扩展使用你 GoofToken 账号自动签发的专用 API Key，或你手动填写的 GoofToken 网关 Key，以 `Authorization: Bearer <key>` 调用 `https://code.gooftoken.com/v1/chat/completions`、`/v1/models`、`/v1/usage` 与搜索接口（搜索内部使用网关的 `gt-search` 模型）。
+- **登录**：默认 OIDC `client_id` 为 `vscode-copilot-gooftoken-plugin`（provision 使用同名 AI API Key），可用 `GOOFTOKEN_CLIENT_ID` 覆盖；OIDC 设备授权与账号信息请求发往 `https://www.gooftoken.com`。登录 grant、待确认设备码、API Key 存入 VS Code `SecretStorage`，账号资料、模型选择与额度缓存存入扩展 `globalState`。Key 不会写入设置文件或日志（日志会脱敏 `sk-` 与 Bearer 文本）。
 - **网络**：需要允许访问上述两个域名；代理、企业 TLS 拦截等由 VS Code 全局代理设置与系统网络环境决定。
 - **远端（Remote-SSH / WSL / Dev Containers）**：扩展运行在远端扩展宿主时，登录状态、SecretStorage 与网络请求都在远端；请在远端窗口安装同一 VSIX（或安装到远程扩展），远端需能访问 GoofToken 域名。请不要把本扩展当作远控通道；它不提供任何远程控制、端到端加密或隧道能力。
 - **卸载/退出**：退出登录会尽力吊销 grant 并清空本地状态；卸载扩展前建议先退出登录以清除 `SecretStorage` 中的凭据。

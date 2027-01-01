@@ -32,14 +32,14 @@ function baseInput(): PanelStateInput {
     loginPending: false,
     loginExpiresAt: 0,
     account: { name: 'Goof User', email: 'user@example.com', tierName: 'Pro', keySource: 'auto' },
-    credential: { source: 'auto', keyName: 'dsh-gooftoken-plugin', gatewayBaseUrl: 'https://code.gooftoken.cloud' },
+    credential: { source: 'auto', keyName: 'dsh-gooftoken-plugin', gatewayBaseUrl: 'https://code.gooftoken.com' },
     selection: { ids: ['deepseek-v4.1-pro-standard'], defaultModel: 'deepseek-v4.1-pro-standard' },
   }
   return {
     version: '0.1.0',
     status,
     catalog,
-    gatewayBaseUrl: 'https://code.gooftoken.cloud',
+    gatewayBaseUrl: 'https://code.gooftoken.com',
     now: 1_700_000_000_000,
   }
 }
@@ -82,7 +82,7 @@ describe('buildPanelState', () => {
       usageSummary: 'GoofToken Pro · 周 20% · 月 10% · 5h ¥10.00',
       usageObservedAt: 1_700_000_001_000,
       hasCatalog: true,
-      gatewayBaseUrl: 'https://code.gooftoken.cloud',
+      gatewayBaseUrl: 'https://code.gooftoken.com',
     })
     expect(state.accountLines).toEqual([
       '账号：Goof User',
@@ -96,7 +96,7 @@ describe('buildPanelState', () => {
     expect(state.credential).toEqual({
       source: 'auto',
       keyName: 'dsh-gooftoken-plugin',
-      gatewayBaseUrl: 'https://code.gooftoken.cloud',
+      gatewayBaseUrl: 'https://code.gooftoken.com',
     })
   })
 
@@ -107,11 +107,11 @@ describe('buildPanelState', () => {
       loggedIn: false,
       loginPending: true,
       loginExpiresAt: input.now! + 60_000,
-      credential: { source: 'manual', gatewayBaseUrl: 'https://code.gooftoken.cloud' },
+      credential: { source: 'manual', gatewayBaseUrl: 'https://code.gooftoken.com' },
     }
     input.pendingLogin = {
       userCode: 'ABCD-EFGH',
-      authorizationUrl: 'https://www.gooftoken.cloud/oidc/device',
+      authorizationUrl: 'https://www.gooftoken.com/oidc/device',
       expiresAt: input.now! + 60_000,
     }
     input.catalog = null
@@ -128,7 +128,7 @@ describe('buildPanelState', () => {
     })
     expect(state.login).toEqual({
       userCode: 'ABCD-EFGH',
-      authorizationUrl: 'https://www.gooftoken.cloud/oidc/device',
+      authorizationUrl: 'https://www.gooftoken.com/oidc/device',
       expiresAt: input.now! + 60_000,
     })
     expect(state.accountLines).toEqual([])
@@ -144,7 +144,7 @@ describe('buildPanelState', () => {
     }
     input.pendingLogin = {
       userCode: 'OLD',
-      authorizationUrl: 'https://www.gooftoken.cloud/oidc/device',
+      authorizationUrl: 'https://www.gooftoken.com/oidc/device',
       expiresAt: input.now! - 1,
     }
     const state = buildPanelState(input)

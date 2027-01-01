@@ -48,8 +48,8 @@ var GOOFTOKEN_ISSUER, GOOFTOKEN_GATEWAY, GOOFTOKEN_SEARCH_MODEL, GOOFTOKEN_API_K
 var init_constants = __esm({
   "../gooftoken-harness-core/src/constants.ts"() {
     "use strict";
-    GOOFTOKEN_ISSUER = "https://www.gooftoken.cloud";
-    GOOFTOKEN_GATEWAY = "https://code.gooftoken.cloud";
+    GOOFTOKEN_ISSUER = "https://www.gooftoken.com";
+    GOOFTOKEN_GATEWAY = "https://code.gooftoken.com";
     GOOFTOKEN_SEARCH_MODEL = "gt-search";
     GOOFTOKEN_API_KEY_NAME = "dsh-gooftoken-plugin";
     HARNESS_CLIENT_IDS = {
@@ -2346,7 +2346,7 @@ details summary { cursor: pointer; font-size: 12px; font-weight: 600; }
         <input id="manual-key-input" type="password" placeholder="sk-\u2026" autocomplete="off" spellcheck="false" />
       </label>
       <label class="field">\u7F51\u5173\u5730\u5740
-        <input id="manual-gateway-input" type="text" placeholder="https://code.gooftoken.cloud" spellcheck="false" />
+        <input id="manual-gateway-input" type="text" placeholder="https://code.gooftoken.com" spellcheck="false" />
       </label>
       <div class="row">
         <button id="save-key-btn" class="primary" type="button">\u4FDD\u5B58 Key</button>
